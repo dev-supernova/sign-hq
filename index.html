@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGN Mutah HQ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE (public team version): a calm operations room for a student chapter; clear, exact, no decoration
+   IDEA: the chapter as a myelinated axon; each phase of the year is a segment the signal crosses
+   PICTURE: the axon progress strip in the header, filled live from the team's shared task status
+   COLOUR and TYPE: deep teal field, white ground, coral accent, mint for done; Figtree 800 + Figtree
+   LAYOUT: teal header with tabs; Overview tiles and phase bars; Plan as grouped task rows; Leader tab for the owner only */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1416);--ink:light-dark(#121417,#e8eef0);--mute:light-dark(#5a6468,#9aa8ad);
+--teal:light-dark(#0b4f5c,#0e3a43);--on:#eaf6f7;--line:light-dark(#dfe5e7,#22343a);
+--card:light-dark(#f4f8f8,#111f22);--coral:#ff5a4e;--ok:light-dark(#0b7a64,#4fd1b0);--warn:light-dark(#a35a00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--teal);color:var(--on);padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:flex-end}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.sub{margin:6px 0 0;opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(234,246,247,.4);border-radius:999px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#4fd1b0}
+.axon{display:flex;align-items:center;gap:6px;margin:22px 0 4px}
+.soma{flex:none;width:30px;height:30px;border-radius:50%;background:var(--coral);box-shadow:inset 0 6px 8px rgba(255,255,255,.35)}
+.seg{flex:1;height:16px;border-radius:9px;background:rgba(234,246,247,.15);border:1px solid rgba(234,246,247,.35);overflow:hidden}
+.seg i{display:block;height:100%;background:var(--coral)}.seg.full i{background:#4fd1b0}
+.axl{display:flex;gap:6px;padding-left:36px;font-size:13px;opacity:.85}.axl span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{flex:none;padding:12px 16px;border-radius:10px 10px 0 0;text-decoration:none;font-weight:600;opacity:.8;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:800}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px 20px}
+.wide{grid-column:1/-1}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.tile{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.tile b{display:block;font-size:clamp(28px,4vw,36px);line-height:1;font-weight:800}
+.tile span{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:7px 0}
+.row .num{text-align:right;font-weight:600;white-space:nowrap}
+.bar{height:10px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}.bar i.ok{background:var(--ok)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}.list .past{opacity:.45}
+.when{font-weight:800;white-space:nowrap}
+.note{color:var(--mute);font-size:15px;margin:2px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{font:600 15px Figtree,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+details.phase{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:14px}
+details.phase>summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,180px) auto;gap:14px;align-items:center}
+details.phase>summary::-webkit-details-marker{display:none}
+.ph{font-weight:800;font-size:18px}.ph small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) 9.5em 14em;gap:10px 14px;align-items:start;padding:12px 20px;border-top:1px solid var(--line)}
+.task .t{font-weight:600}.task.done .t{color:var(--mute);text-decoration:line-through}
+.tag{font-size:12px;font-weight:600;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:1px 8px;vertical-align:middle}
+.rm{grid-column:1/-1;justify-self:start;min-height:36px;font-size:14px;color:var(--mute)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 14em auto;gap:10px;padding:12px 20px 16px;border-top:1px solid var(--line)}
+@media(max-width:760px){.add{grid-template-columns:1fr}}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:4px}.links a{color:var(--ok);font-weight:600}
+select,input,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;width:100%}
+textarea{padding:10px;min-height:160px;resize:vertical;line-height:1.5}
+select.s-done{border-color:var(--ok);color:var(--ok);font-weight:600}select.s-doing{border-color:var(--warn);color:var(--warn);font-weight:600}
+button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.solid{background:var(--coral);border-color:var(--coral);color:#1a0705}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.kform{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.kform label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.draft pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.55 Figtree,sans-serif;margin:10px 0}
+.draft pre[dir=rtl]{text-align:right}
+.draft summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.status{font-size:14px;color:var(--mute)}
+.banner{border-radius:12px;padding:12px 16px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}.tbl th{border-top:0}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:760px){.task{grid-template-columns:1fr 1fr}.task>div:first-child{grid-column:1/-1}details.phase>summary{grid-template-columns:1fr auto}details.phase>summary .bar{grid-column:1/-1;grid-row:2}.axl{display:none}}
+@media(max-width:600px){.list li{grid-template-columns:1fr;gap:2px}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.5em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Mutah University SIGN</h1><p class="sub">Faculty of Medicine · AAN Student Interest Group in Neurology · Chapter ID 200491A</p></div>
+   <span class="pill"><span class="dot"></span>Active · 2026/27</span>
+  </div>
+  <div class="axon" id="axon" aria-label="Year progress by phase"></div>
+  <div class="axl" id="axl"></div>
+  <nav id="nav" aria-label="Sections">
+   <a href="#overview">Overview</a><a href="#plan">Annual plan</a><a href="#calendar">Calendar</a><a href="#team">Team</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+ <div class="banner" id="sync">Loading the shared plan…</div>
+
+ <section id="v-overview" data-view>
+  <h2>Overview</h2><p class="lead">Where the chapter stands today. Anyone with this link can view and edit, so please change only your own tasks.</p>
+  <div class="tiles" id="tiles"></div>
+  <details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Update chapter numbers</summary>
+   <div class="kform" id="kform" style="margin-top:12px"></div>
+   <div class="acts"><button class="solid" type="button" id="ksave">Save numbers</button><span class="status" id="kstat"></span></div></details>
+  <div class="grid" style="margin-top:16px">
+   <div class="card"><h3>Progress by phase</h3><div id="phbars"></div></div>
+   <div class="card"><h3>Coming up</h3><ul class="list" id="next"></ul></div>
+   <div class="card"><h3>Open tasks by person</h3><div id="load"></div></div>
+   <div class="card wide"><h3>Game plan for 2026/27</h3><ol style="margin:0;padding-inline-start:1.3em">
+    <li><b>Protect Step 1.</b> December and January are a quiet build run by Bassam and Yamen. Public activity starts in February.</li>
+    <li><b>One flagship research project.</b> A multicentre student survey across Jordanian universities, with ethics approval, an abstract and a manuscript, and every contributor credited.</li>
+    <li><b>Become the regional hub.</b> Help other Jordanian schools start SIGN chapters, then host a hybrid Jordan SIGN Neuroscience Day in April.</li>
+    <li><b>Build a US bridge.</b> A monthly online talk with neurologists and residents in the US.</li>
+    <li><b>Turn every awareness day into data.</b> One real activity per day with a pre/post quiz, so outreach also produces a research output.</li>
+    <li><b>Count everything.</b> Members, events, attendance and outputs, updated monthly.</li>
+    <li><b>Outlive us.</b> Yamen co-leads every flagship so the July 2027 handover is routine.</li>
+   </ol></div>
+  </div>
+ </section>
+
+ <section id="v-plan" data-view hidden>
+  <h2>Annual plan</h2><p class="lead">Set the status and owner of each task, or add new tasks at the end of any phase. Changes save for the whole team.</p>
+  <div class="filters" id="filters"></div>
+  <div id="phases"></div>
+ </section>
+
+ <section id="v-calendar" data-view hidden>
+  <h2>Awareness and key dates</h2><p class="lead">Every awareness day gets one real activity, not just a post. Dates marked "expected" follow the usual pattern; confirm them a month before.</p>
+  <div class="card"><ul class="list" id="cal"></ul></div>
+ </section>
+
+ <section id="v-team" data-view hidden>
+  <h2>Team</h2><p class="lead">Roles for 2026/27 and who takes over in July 2027.</p>
+  <div class="card"><table class="tbl stack"><thead><tr><th>Name</th><th>Role</th><th>Graduates</th><th>From July 2027</th></tr></thead><tbody id="teamrows"></tbody></table></div>
+  <div class="grid" style="margin-top:16px">
+   <div class="card"><h3>How we work</h3><ul style="margin:0;padding-inline-start:1.2em">
+    <li>Every task has one owner, named by role so the plan carries over to next year's team. Set it in the Annual plan.</li><li>Bassam runs operations in December and January.</li><li>Each 2029 member shadows the area they will inherit. Academic, Treasurer and Secretary have no 2029 member yet, so the first recruitment drive fills those shadows.</li><li>All files live in the chapter's shared Drive, not personal accounts.</li></ul></div>
+   <div class="card"><h3>Links</h3><div class="links" id="tlinks" style="flex-direction:column;gap:8px"></div></div>
+  </div>
+ </section>
+
+
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const L={
+ start:["How to start a chapter","https://www.aan.com/tools-resources/how-to-start-a-sign-chapter"],
+ sign:["SIGN home and chapter map","https://www.aan.com/tools-resources/student-interest-group-in-neurology"],
+ guide:["Chapter guidelines (PDF)","https://www.aan.com/siteassets/home-page/tools-and-resources/medical-students/sign-toolkit/chapter/sign-chapter-guidelines.pdf"],
+ kit:["SIGN chapter toolkit","https://www.aan.com/tools-resources/sign-chapter-toolkit"],
+ trans:["Leadership transition checklist (PDF)","https://www.aan.com/siteassets/home-page/tools-and-resources/medical-students/sign-toolkit/26-sign-leadership-transition-checklist.pdf"],
+ wdoms:["World Directory of Medical Schools","https://search.wdoms.org/"],
+ wfme:["WFME","https://wfme.org/"],
+ res:["AAN student research scholarship","https://www.aan.com/research/medical-student-research-scholarship"],
+ mail:["Email sign@aan.com","mailto:sign@aan.com"],
+ map:["SIGN chapter map","https://datawrapper.dwcdn.net/NMxB4/197/"],
+ stud:["AAN medical student resources","https://www.aan.com/trainees/medical-student-resources/"],
+ am:["AAN 2027 Annual Meeting","https://www.aan.com/conferences-community/annual-meeting/"],
+ awards:["AAN awards and scholarships","https://www.aan.com/search/awards"]
+};
+const P=[
+ {id:"p1",name:"Groundwork",sub:"Make sure Mutah can register before you spend effort.",t:[
+  ["Check that Mutah doesn't already have a chapter","Look at the SIGN chapter map.",["sign"]],
+  ["Confirm Mutah is listed in the World Directory of Medical Schools","Search for \"Mutah\" and save a screenshot of the entry.",["wdoms"]],
+  ["Check the WFME accreditation rule","From 2025–2026, the school's accrediting agency must be WFME-recognized. Ask the Dean's office which body accredits the Faculty of Medicine.",["wfme"]],
+  ["Email the AAN about eligibility and international reimbursement","Use draft A below.",["mail"],"a"],
+  ["Read the chapter guidelines","Required roles: a President and a Faculty Advisor. The President serves a two-year term.",["guide","start"]]
+ ]},
+ {id:"p2",name:"Team",sub:"Two roles are required. Plan for succession from day one.",t:[
+  ["Invite a neurology faculty member to be Faculty Advisor","Mohammad has the email draft. Get a written yes by email.",[],"b"],
+  ["Choose the President","",[]],
+  ["Choose a 4th- or 5th-year co-president or VP as successor","You graduate June 2027. The chapter has to outlive you.",[]],
+  ["Optional: secretary, treasurer, social media lead","",[]],
+  ["Optional: a neurology resident as mentor","Helps with teaching sessions and shadowing.",[]],
+  ["Decide how SIGN and MindGate relate","For example, SIGN as Mutah's official AAN chapter and MindGate as the cross-university group, with joint events.",[]]
+ ]},
+ {id:"p3",name:"University approval",sub:"The local step the AAN doesn't handle.",t:[
+  ["Write the official request to the Dean","Use draft C (Arabic). Attach the guidelines PDF.",["guide"],"c"],
+  ["Get the advisor's and department's signatures","",[]],
+  ["Get written approval from the Dean or Student Affairs","Keep a scanned copy in a shared folder.",[]]
+ ]},
+ {id:"p4",name:"AAN registration",sub:"Free. Review takes at least a week.",t:[
+  ["Leadership creates free AAN student accounts","Membership is free for medical students and is needed for scholarships.",["sign"]],
+  ["Fill in the registration form: \"Registering new chapter\"","The form is linked on the How to start page.",["start"]],
+  ["Download the roster template and fill it in","For each student: first and last name, university email, expected graduation year, role, and a second non-university email.",["start"]],
+  ["Submit the roster","Through the roster form, or by email to sign@aan.com.",["start","mail"]],
+  ["Receive the approval email and save the 7-digit chapter ID","You need the ID to renew every year.",[]],
+  ["Check the chapter shows as active on the map","",["sign"]]
+ ]},
+ {id:"pn",name:"Approved",sub:"The chapter is approved. These come before the launch events.",t:[
+  ["Send the approval and chapter ID 200491A to your team","Mohammad has the email draft. Keep the ID in the shared Drive.",[],"e"],
+  ["Send a copy of the approval to the Dean's office and Student Affairs","For the university record.",[]],
+  ["Everyone creates a free AAN student account","On hold until the enrollment letter arrives (see December). Needed for scholarships, Synapse and the free virtual Annual Meeting.",["stud"]],
+  ["Create a shared Drive owned by a chapter email","Not a personal account, so it survives the July 2027 handover.",[]],
+  ["Ask the AAN about international reimbursement and update the public contact email","Mohammad has the email draft. The president's contact is shown to other chapters.",["mail"],"d"],
+  ["Say hello to neighbouring chapters","Mohammad has the email draft. Find chapters on the map.",["map"],"f"]
+ ]},
+ {id:"p7",name:"December",sub:"Quiet build. Bassam and Yamen do the legwork so your Step 1 study stays protected.",t:[
+  ["Request enrollment letters for all 9 members in one batch","Mohammad has the email draft. One English letter listing everyone. AAN accounts wait until it arrives.",[],"g"],
+  ["Ask the AAN whether another proof of enrollment works meanwhile","For example a student ID card or a letter from the advisor. Mohammad has the email draft.",["mail"],"d"],
+  ["Hold a 45-minute online team kickoff","Agree roles, this year plan, and one shared Drive and WhatsApp group.",[]],
+  ["Set up the chapter email, Instagram and Drive","Then ask the AAN to show the chapter email on the map.",[]],
+  ["Assign one owner for the awareness-day calendar","Use the calendar on the dashboard. Every day gets one real activity, not just a post.",[]],
+  ["Pick the flagship research project and its leads","Suggested: a multicentre survey of neurology interest and neurophobia among Jordanian medical students. Research team: Mohammad leads, Omar coordinates.",[]],
+  ["Write the protocol and start the ethics (IRB) application","Ethics approval is slow, so start now.",[]],
+  ["Contact students at other Jordanian medical schools about starting SIGN","Mohammad has the email draft. Aim for 2 to 4 new chapters this year, with Mutah as the hub.",["start"],"h"]
+ ]},
+ {id:"p8",name:"January",sub:"Step 1 month. You step back; the team prepares the launch.",t:[
+  ["Bassam runs operations and sends you a weekly 10-minute update","",[]],
+  ["Media team prepares launch posts and the recruitment form","Use the SIGN logo and brand assets.",["kit"]],
+  ["Book the launch date, room and speaker for early February","",[]],
+  ["Invite a US-based neurologist or neurology resident for a February online talk","Mohammad has the email draft. Jordanian and Arab IMGs in US neurology are the easiest yes.",[],"i"]
+ ]},
+ {id:"p9",name:"Feb–Mar",sub:"Launch and grow. Epilepsy Day, Brain Awareness Week, Sleep Day.",t:[
+  ["Hold the official launch with the Dean and the advisor","Take photos for Instagram and for the AAN.",[]],
+  ["Run the recruitment drive and send the AAN an updated roster","",["mail"]],
+  ["Start monthly sessions: journal club, case discussion, US-pathway talk","Same week each month so members can plan.",["kit"]],
+  ["Collect survey data across universities","Through MindGate and the new chapters.",[]],
+  ["Run a Brain Awareness Week outreach event in March","School visits in Karak and a public stall. Check the Dana Foundation's Brain Awareness Week grants for participants worldwide.",[]],
+  ["Run a pre/post knowledge quiz at every awareness event","Same 10 questions each time. Over the year this becomes an education-outcomes abstract.",[]],
+  ["Line up local funding: faculty, hospital, pharmacy and clinic sponsors","AAN reimbursement is described as for US and Canadian chapters, so don't count on it unless the AAN says yes. Report any pharma or device money to the AAN.",[]],
+  ["Juniors check the AAN Medical Student Research Scholarship","Needs AAN membership. Check eligibility and the next deadline.",["res"]]
+ ]},
+ {id:"p10",name:"Apr–Jun",sub:"The flagship, plus Parkinson's, MS and ALS days.",t:[
+  ["Host a hybrid Jordan SIGN Neuroscience Day with other chapters","Regional, multi-school, with US and partner chapters joining online. Time it in April, Parkinson's month.",[]],
+  ["Mark World Parkinson's Day (11 April), World MS Day (30 May) and Global ALS Day (21 June)","One awareness post or patient talk each, with the pre/post quiz.",[]],
+  ["Watch the AAN Annual Meeting online together (1–5 May 2027)","Students with AAN accounts get free virtual registration.",["am"]],
+  ["Turn the survey into an abstract and a manuscript","Everyone who contributed is listed as a collaborator.",[]],
+  ["Send the AAN a short story about the chapter","The AAN has featured international chapters in its news before.",["mail"]],
+  ["Write a one-page annual report with numbers","Members, events, attendance, outputs. It feeds the end-of-year form and your ERAS entry.",[]],
+  ["Submit the end-of-year form before 31 July","",["start"]]
+ ]},
+ {id:"p11",name:"Handover",sub:"July–August 2027. Make the chapter outlive you.",t:[
+  ["Go through the leadership transition checklist with Yamen","",["trans"]],
+  ["Email the AAN the new President and contacts","",["mail"]],
+  ["Yamen renews from 1 August with ID 200491A","",["start"]],
+  ["Stay on as alumni advisor and keep the research project going","",[]],
+  ["Write your ERAS experience entry from the annual report","Founder and President, with real numbers.",[]]
+ ]}
+];
+const D={};
+const TEAM=[["Mohammad Al-Bakri","President; Research (with Omar)","2027","Alumni advisor"],["Yamen Alkhsabah","Co-President; Media (with Ahmad)","2029","President"],["Bassam Almaharmeh","Vice President and Secretary","2027","Hands Secretary to a new recruit"],["Osama Almaharmeh","Academic Coordinator","2027","Hands Academic to a new recruit"],["Hisham Abu Baker","Treasurer","2027","Hands Treasurer to a new recruit"],["Zakaria Zakaria","Events & Outreach (with Ward)","2027","Alumni mentor"],["Ward Alkaraki","Events & Outreach (with Zakaria)","2029","Leads Events & Outreach"],["Ahmad Alkhalaifeh","Media (with Yamen)","2029","Leads Media"],["Omar Alrawajfi","Research (with Mohammad)","2029","Leads Research"],["Dr. Deema Obiedat","Faculty Advisor","","Continues"]];
+const PEOPLE=["President","Co-President","Vice President","Academic","Events & Outreach","Research","Secretary","Treasurer","Media","Advisor","All team"];
+const NAMES={"President":"Mohammad","Co-President":"Yamen","Vice President":"Bassam","Academic":"Osama","Events & Outreach":"Zakaria & Ward","Research":"Mohammad & Omar","Secretary":"Bassam","Treasurer":"Hisham","Media":"Yamen & Ahmad","Advisor":"Dr. Obiedat"};
+const lab=r=>NAMES[r]?r+" · "+NAMES[r]:r;
+const LEG={"Mohammad": "President", "Yamen": "Co-President", "Bassam": "Vice President", "Hisham": "Academic", "Zakaria": "Events & Outreach", "Osama": "Research", "Secretary": "Secretary", "Treasurer": "Treasurer", "Media": "Media", "Advisor": "Advisor", "All": "All team"};
+const OWN={p4:["All team","President","President","President","President","President"],pn:["President","President","All team","Vice President","President","Co-President"],p7:["President","President","Vice President","Media","Events & Outreach","President","Research","Co-President"],p8:["Vice President","Media","Events & Outreach","Academic"],p9:["President","Secretary","Academic","Research","Events & Outreach","Research","Treasurer","Co-President"],p10:["Vice President","Events & Outreach","Academic","President","Media","Secretary","President"],p11:["Co-President","President","Co-President","President","President"]};
+const CAL=[["2026-12-31","Dec 2026","Quiet build","Enrollment letters, ethics application, team kickoff"],["2027-01-31","31 Jan","Step 1 for Mohammad","No chapter tasks that week"],["2027-02-07","Early Feb","Official launch","With the Dean and the advisor"],["2027-02-08","8 Feb","International Epilepsy Day","Seizure first-aid training for students"],["2027-02-28","28 Feb","Rare Disease Day","Case talk on a rare neurological disease"],["2027-03-04","4 Mar","AAN SIGN & Section Connections: neuro-oncology","Watch together"],["2027-03-15","15–21 Mar","Brain Awareness Week","School visits in Karak, public stall"],["2027-03-19","19 Mar (expected)","World Sleep Day","Sleep habits survey of students"],["2027-03-26","26 Mar","Purple Day for epilepsy","Wear purple, myth-busting posts"],["2027-04-01","1 Apr","AAN SIGN & Section Connections: sports neurology","Watch together"],["2027-04-02","2 Apr","World Autism Awareness Day","Joint post with the paediatrics group"],["2027-04-11","11 Apr","World Parkinson's Day","Patient and caregiver talk"],["2027-04-24","Apr","Jordan SIGN Neuroscience Day","Chapter flagship, hybrid, multi-school"],["2027-05-01","1–5 May","AAN Annual Meeting","Online watch party"],["2027-05-30","30 May","World MS Day","MS talk with a neurologist"],["2027-06-08","8 Jun","World Brain Tumour Day","Neuro-oncology case session"],["2027-06-21","21 Jun","Global ALS/MND Awareness Day","Awareness post"],["2027-06-30","Jun","Graduation and handover","Yamen takes over"],["2027-07-22","22 Jul","World Brain Day","Yamen's first event as President"],["2027-07-31","31 Jul","End-of-year form due","Chapter status ends without it"],["2027-08-01","1 Aug","Renewal opens","Use chapter ID 200491A"],["2027-09-21","21 Sep","World Alzheimer's Day","Memory awareness, supervised"],["2027-10-29","29 Oct","World Stroke Day","BE-FAST stroke-signs campaign in Karak"],["2027-11-01","Nov","Epilepsy Awareness Month (US)","Partner with a US chapter"]];
+const KPI=[["members","Members"],["events","Events held"],["attendance","Total attendance"],["reached","Public reached"],["outputs","Research outputs"],["chapters","Partner chapters"]];
+const SEED={p1:[0,1,2,3,4],p2:[0,1,2,3],p4:[1,2,3,4]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+const short=n=>({"Right now":"Approved","University approval":"University"}[n]||n);
+const BASE=[];P.forEach(p=>p.t.forEach((t,i)=>BASE.push({id:p.id+"-"+i,ph:p.id,i,t})));
+let CUST={};let TASKS=BASE.slice();
+const PIDS=P.map(p=>p.id);
+const rebuild=()=>{TASKS=BASE.concat(Object.entries(CUST).filter(([k,c])=>c&&PIDS.includes(c.phase)&&typeof c.title==="string").sort((a,b)=>(+a[1].at||0)-(+b[1].at||0)).map(([k,c])=>({id:"c_"+k,cid:k,ph:c.phase,i:-1,custom:true,t:[c.title.slice(0,200),typeof c.note==="string"?c.note.slice(0,400):"",[]]})))};
+const defOwner=(ph,i)=>(OWN[ph]&&OWN[ph][i])||"President";
+const defStatus=(ph,i)=>(SEED[ph]&&SEED[ph].includes(i))?"done":"todo";
+let S={};let K={};let db=null,canWrite=true,owner=false,filter="Everyone";
+const st=id=>{const t=TASKS.find(x=>x.id===id);const r=t&&t.custom?(CUST[t.cid]||{}):(S[id]||{});
+ const s=["todo","doing","done"].includes(r.status)?r.status:(t.custom?"todo":defStatus(t.ph,t.i));
+ const ro=LEG[r.owner]||r.owner;const o=PEOPLE.includes(ro)?ro:(t.custom?"President":defOwner(t.ph,t.i));return{s,o}};
+
+/* static parts */
+$("teamrows").innerHTML=TEAM.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${["Name","Role","Graduates","From July 2027"][i]}">${esc(x)}</td>`).join("")}</tr>`).join("");
+$("tlinks").innerHTML=["map","sign","kit","stud","awards","am","guide","trans","mail"].map(x=>`<a href="${L[x][1]}" target="_blank" rel="noopener">${esc(L[x][0])}</a>`).join("");
+const today=new Date();today.setHours(0,0,0,0);
+$("cal").innerHTML=CAL.map(r=>`<li class="${new Date(r[0])<today?"past":""}"><span class="when">${esc(r[1])}</span><span><b>${esc(r[2])}</b>. ${esc(r[3])}</span></li>`).join("");
+$("next").innerHTML=CAL.filter(r=>new Date(r[0])>=today).slice(0,5).map(r=>`<li><span class="when">${esc(r[1])}</span><span><b>${esc(r[2])}</b>. ${esc(r[3])}</span></li>`).join("");
+$("filters").innerHTML=["Everyone",...PEOPLE].map(p=>`<button type="button" class="chip" data-f="${p}" aria-pressed="${p===filter}">${p==="Everyone"?"Everyone":esc(lab(p))}</button>`).join("");
+const mailto=d=>`mailto:${d.to}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+if($("drafts"))$("drafts").innerHTML=Object.entries(D).map(([k,d])=>`<details class="draft"><summary>${esc(d.title)}</summary><p class="note">To: ${d.to?esc(d.to):"add the recipient"} · Subject: ${esc(d.subject)}</p><pre${d.rtl?' dir="rtl" lang="ar"':""}>${esc(d.body)}</pre><div class="acts" style="margin:0 0 12px"><a class="btn solid" href="${mailto(d)}">Open in mail</a><button type="button" data-copy="${k}">Copy text</button></div></details>`).join("");
+$("kform").innerHTML=KPI.map(([k,l])=>`<label>${l}<input type="number" min="0" inputmode="numeric" id="k-${k}"></label>`).join("");
+
+/* render */
+const opt=(v,cur,lab)=>`<option value="${v}"${v===cur?" selected":""}>${esc(lab||v)}</option>`;
+function renderPlan(){
+ const open=new Set([...document.querySelectorAll("details.phase[open]")].map(d=>d.dataset.p));
+ const first=!document.querySelector("details.phase");
+ $("phases").innerHTML=P.map(p=>{const ts=TASKS.filter(x=>x.ph===p.id);const d=ts.filter(x=>st(x.id).s==="done").length;
+  const vis=ts.filter(x=>filter==="Everyone"||st(x.id).o===filter);if(!vis.length&&filter!=="Everyone")return"";
+  const isOpen=first?d<ts.length:open.has(p.id)||filter!=="Everyone";
+  return `<details class="phase" data-p="${p.id}"${isOpen?" open":""}><summary><span class="ph">${esc(p.name)}<small>${esc(p.sub)}</small></span><span class="bar"><i class="${d===ts.length?"ok":""}" style="width:${d/ts.length*100}%"></i></span><span class="num">${d}/${ts.length}</span></summary>
+  ${vis.map(x=>{const v=st(x.id);const t=x.t;return `<div class="task ${v.s}"><div><div class="t">${esc(t[0])}${x.custom?' <span class="tag">Added</span>':""}</div>${t[1]?`<p class="note">${esc(t[1])}</p>`:""}${t[2].length?`<div class="links">${t[2].map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>`:""}</div>
+   <select class="s-${v.s}" data-k="${x.id}" data-f="status" aria-label="Status"${canWrite?"":" disabled"}>${opt("todo",v.s,"To do")}${opt("doing",v.s,"In progress")}${opt("done",v.s,"Done")}</select>
+   <select data-k="${x.id}" data-f="owner" aria-label="Owner"${canWrite?"":" disabled"}>${PEOPLE.map(p=>opt(p,v.o,lab(p))).join("")}</select>${x.custom&&canWrite?`<button type="button" class="rm" data-del="${esc(x.cid)}">Remove</button>`:""}</div>`}).join("")}${canWrite?`<form class="add" data-ph="${p.id}"><input name="t" maxlength="200" placeholder="Add a task to ${esc(p.name)}" aria-label="New task in ${esc(p.name)}" required><select name="o" aria-label="Owner of new task">${PEOPLE.map(q=>opt(q,filter==="Everyone"?"President":filter,lab(q))).join("")}</select><button type="submit" class="solid">Add task</button></form>`:""}</details>`}).join("")||`<p class="note">No tasks for ${esc(lab(filter))}.</p>`;
+}
+function render(){
+ const prog=P.map(p=>{const ts=TASKS.filter(x=>x.ph===p.id);const d=ts.filter(x=>st(x.id).s==="done").length;return{p,d,n:ts.length}});
+ $("axon").innerHTML='<span class="soma"></span>'+prog.map(r=>`<span class="seg ${r.d===r.n?"full":""}" title="${esc(r.p.name)} ${r.d}/${r.n}"><i style="width:${r.d/r.n*100}%"></i></span>`).join("");
+ $("axl").innerHTML=prog.map(r=>`<span>${esc(short(r.p.name))}</span>`).join("");
+ $("phbars").innerHTML=prog.map(r=>`<div class="row"><span>${esc(short(r.p.name))}</span><span class="bar"><i class="${r.d===r.n?"ok":""}" style="width:${r.d/r.n*100}%"></i></span><span class="num">${r.d}/${r.n}</span></div>`).join("");
+ const all=TASKS.length,done=TASKS.filter(x=>st(x.id).s==="done").length;
+ $("tiles").innerHTML=`<div class="tile"><b>${Math.round(done/all*100)}%</b><span>Plan complete · ${done} of ${all}</span></div>`+KPI.map(([k,l])=>`<div class="tile"><b>${Number.isFinite(+K[k])&&K[k]!==""&&K[k]!=null?esc(+K[k]):"–"}</b><span>${l}</span></div>`).join("");
+ const openBy={};TASKS.forEach(x=>{const v=st(x.id);if(v.s!=="done")openBy[v.o]=(openBy[v.o]||0)+1});
+ const mx=Math.max(1,...Object.values(openBy));
+ $("load").innerHTML=PEOPLE.filter(p=>openBy[p]).sort((a,b)=>openBy[b]-openBy[a]).map(p=>`<div class="row"><span>${esc(lab(p))}</span><span class="bar"><i style="width:${openBy[p]/mx*100}%"></i></span><span class="num">${openBy[p]}</span></div>`).join("")||'<p class="note">Nothing open.</p>';
+ const li=x=>{const p=P.find(q=>q.id===x.ph);return `<li><span class="when">${esc(short(p.name))}</span><span>${esc(x.t[0])}</span></li>`};
+ if($("mine"))$("mine").innerHTML=TASKS.filter(x=>{const v=st(x.id);return v.o==="President"&&v.s!=="done"}).map(li).join("")||'<li><span></span><span class="note">Nothing open.</span></li>';
+ if($("stuck"))$("stuck").innerHTML=TASKS.filter(x=>st(x.id).s==="doing").map(x=>{const p=P.find(q=>q.id===x.ph);return `<li><span class="when">${esc(lab(st(x.id).o))}</span><span>${esc(x.t[0])}</span></li>`}).join("")||'<li><span></span><span class="note">Nothing in progress.</span></li>';
+ const ae=document.activeElement;if(!ae||!(["SELECT","INPUT"].includes(ae.tagName)&&$("phases").contains(ae)))renderPlan();
+}
+
+/* routing */
+const VIEWS=["overview","plan","calendar","team","leader"];
+function route(){let v=(location.hash||"#overview").slice(1);if(!VIEWS.includes(v)||(v==="leader"&&!owner))v="overview";
+ document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.id!=="v-"+v);
+ document.querySelectorAll("#nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+window.addEventListener("hashchange",route);
+
+/* events */
+document.addEventListener("click",async e=>{
+ const f=e.target.closest("[data-f]");if(f&&f.classList.contains("chip")){filter=f.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===filter));renderPlan();return}
+ const c=e.target.closest("[data-copy]");if(c){const d=D[c.dataset.copy];try{await navigator.clipboard.writeText("Subject: "+d.subject+"\n\n"+d.body);toast("Copied")}catch(err){toast("Copy blocked. Select the text and copy it.")}}
+});
+document.addEventListener("change",async e=>{const el=e.target;if(!el.dataset||!el.dataset.k||!db)return;
+ const id=el.dataset.k;const cur=st(id);const next={status:cur.s,owner:cur.o};next[el.dataset.f]=el.value;
+ const t=TASKS.find(x=>x.id===id);
+ if(t&&t.custom){const c=Object.assign({},CUST[t.cid],next);CUST[t.cid]=c;el.blur();render();
+  try{await db.doc("custom/"+t.cid).set(c);toast("Saved for the team")}catch(err){toast("Couldn't save. You may have view-only access.")}return}
+ S[id]=next;el.blur();render();
+ try{await db.doc("tasks/"+id).set(next);toast("Saved for the team")}catch(err){toast("Couldn't save. You may have view-only access.")}
+});
+
+document.addEventListener("submit",async e=>{const f=e.target.closest("form.add");if(!f)return;e.preventDefault();if(!db)return;const F=f.elements;
+ const title=F.t.value.trim().slice(0,200);if(!title)return;const owner=PEOPLE.includes(F.o.value)?F.o.value:"President";
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);const c={phase:f.dataset.ph,title,note:"",owner,status:"todo",at:Date.now()};
+ CUST[id]=c;rebuild();F.t.value="";F.t.blur();render();
+ try{await db.doc("custom/"+id).set(c);toast("Task added for the team")}catch(err){delete CUST[id];rebuild();render();toast("Couldn't add. You may have view-only access.")}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b||!db)return;
+ if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again to remove";setTimeout(()=>{b.dataset.armed="";b.textContent="Remove"},3000);return}
+ const id=b.dataset.del;const old=CUST[id];delete CUST[id];rebuild();render();
+ try{await db.doc("custom/"+id).delete();toast("Task removed")}catch(err){CUST[id]=old;rebuild();render();toast("Couldn't remove.")}});
+
+/* data */
+const banner=(m)=>{$("sync").textContent=m;$("sync").hidden=!m};
+render();route();
+const API="/api/data";let DATA=null;const LS={};
+const snapC=c=>({docs:Object.entries((DATA&&DATA[c])||{}).map(([id,v])=>({id,data:()=>v}))});
+const emit=()=>{LS.tasks&&LS.tasks(snapC("tasks"));LS.custom&&LS.custom(snapC("custom"));LS.kpi&&LS.kpi({exists:true,data:()=>(DATA&&DATA.kpi)||{}})};
+let fails=0;
+async function pull(){try{const r=await fetch(API+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);const d=await r.json();fails=0;
+ if(!DATA||d.v!==DATA.v){DATA=d;emit()}banner("")}catch(e){fails++;if(fails>1||!DATA)banner("Can't reach the server right now. Showing the last loaded plan; changes will not save until it reconnects.")}}
+async function push(body){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("save");const d=await r.json();DATA=d;emit()}
+db={collection:c=>({onSnapshot:cb=>{LS[c]=cb}}),doc:p=>{const [c,id]=p.split("/");return{onSnapshot:cb=>{if(c==="kpi")LS.kpi=cb},
+ set:async o=>{if(c==="tasks")return push({op:"setTask",id,status:o.status,owner:o.owner});if(c==="custom")return push({op:"setCustom",id,phase:o.phase,title:o.title,owner:o.owner,status:o.status});if(c==="kpi")return push({op:"setKpi",kpi:o});throw new Error("path")},
+ delete:async()=>{if(c==="custom")return push({op:"delCustom",id});throw new Error("path")}}}};
+db.collection("tasks").onSnapshot(snap=>{const n={};snap.docs.forEach(d=>{n[d.id]=d.data()});S=n;render()});
+db.collection("custom").onSnapshot(snap=>{const n={};snap.docs.forEach(d=>{n[d.id]=d.data()});CUST=n;rebuild();render()});
+db.doc("kpi/main").onSnapshot(s=>{K=s.data()||{};render();KPI.forEach(([k])=>{const i=$("k-"+k);if(i&&document.activeElement!==i)i.value=K[k]??""})});
+$("ksave").addEventListener("click",async()=>{const o={};KPI.forEach(([k])=>{const v=$("k-"+k).value;o[k]=v===""?null:Math.max(0,Math.round(+v))});
+ try{await db.doc("kpi/main").set(o);$("kstat").textContent="Saved for everyone."}catch(err){$("kstat").textContent="Couldn't save. Try again."}});
+render();pull();
+setInterval(()=>{if(!document.hidden)pull()},8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+}
+</script>
+</body>
+</html>
