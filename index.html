@@ -9,19 +9,20 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE (public team version): a calm operations room for a student chapter; clear, exact, no decoration
    IDEA: a clinical pathway; each phase of the year is a milestone the chapter passes
    PICTURE: a milestone stepper in the header, ticked live from the team's shared task status
-   COLOUR and TYPE: charcoal field, white ground, burgundy accent, forest green for done; IBM Plex Sans
+   COLOUR and TYPE: charcoal field, white ground, burgundy accent, forest green for done; PT Serif headings, PT Sans body
    LAYOUT: teal header with tabs; Overview tiles and phase bars; Plan as grouped task rows; Leader tab for the owner only */
 :root{color-scheme:light;
 --bg:#f3f4f6;--ink:#1f2933;--mute:#5b6470;
 --teal:#253746;--on:#f5f3ef;--line:#e2e5e9;
 --card:#ffffff;--coral:#c98f00;--accent-ink:#8a6100;--ok:#2e7d4f;--warn:#a35a00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -30,7 +31,7 @@ header{background:var(--teal);color:var(--on);border-bottom:3px solid var(--cora
 .top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:flex-end}
 h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
 .sub{margin:6px 0 0;opacity:.85}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(234,246,247,.4);border-radius:4px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(234,246,247,.4);border-radius:4px;padding:6px 14px;font-weight:700;white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;background:#5fbf86}
 .steps{display:flex;margin:24px 0 4px;list-style:none;padding:0}
 .step{flex:1;position:relative;text-align:center;font-size:13px;color:rgba(245,243,239,.72)}
@@ -38,10 +39,10 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:700;te
 .step:first-child:before{display:none}.step.done:before,.step.now:before{background:#5fbf86}
 .step i{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--teal);border:2px solid rgba(245,243,239,.35);font-style:normal;font-size:13px;font-weight:700}
 .step.done i{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
-.step.now{color:#fff;font-weight:600}.step.now i{border-color:#f0c040;background:#c98f00;color:#1f2933;box-shadow:0 0 0 4px rgba(201,143,0,.3)}
+.step.now{color:#fff;font-weight:700}.step.now i{border-color:#f0c040;background:#c98f00;color:#1f2933;box-shadow:0 0 0 4px rgba(201,143,0,.3)}
 .step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}.step small{display:block;font-size:12px;opacity:.75;font-weight:400}
 nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
-nav a{flex:none;padding:12px 16px;border-radius:6px 6px 0 0;text-decoration:none;font-weight:600;opacity:.8;min-height:44px}
+nav a{flex:none;padding:12px 16px;border-radius:6px 6px 0 0;text-decoration:none;font-weight:700;opacity:.8;min-height:44px}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
 h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:700}
 h3{font-size:17px;margin:0 0 8px}
@@ -54,7 +55,7 @@ h3{font-size:17px;margin:0 0 8px}
 .tile b{display:block;font-size:clamp(28px,4vw,36px);line-height:1;font-weight:700}
 .tile span{color:var(--mute);font-size:14px}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 3.2em;gap:12px;align-items:center;padding:7px 0}
-.row .num{text-align:right;font-weight:600;white-space:nowrap}
+.row .num{text-align:right;font-weight:700;white-space:nowrap}
 .bar{height:10px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}.bar i.ok{background:var(--ok)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
@@ -62,15 +63,15 @@ h3{font-size:17px;margin:0 0 8px}
 .when{font-weight:700;white-space:nowrap}
 .note{color:var(--mute);font-size:15px;margin:2px 0 0}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{font:600 15px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip{font:700 15px "PT Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
 details.phase{border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:14px}
 details.phase>summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,180px) auto;gap:14px;align-items:center}
 details.phase>summary::-webkit-details-marker{display:none}
 .ph{font-weight:700;font-size:18px}.ph small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .task{display:grid;grid-template-columns:minmax(0,1fr) 9.5em 14em;gap:10px 14px;align-items:start;padding:12px 20px;border-top:1px solid var(--line)}
-.task .t{font-weight:600}.task.done .t{color:var(--mute);text-decoration:line-through}
-.tag{font-size:12px;font-weight:600;color:var(--ok);border:1px solid var(--ok);border-radius:4px;padding:1px 8px;vertical-align:middle}
+.task .t{font-weight:700}.task.done .t{color:var(--mute);text-decoration:line-through}
+.tag{font-size:12px;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:4px;padding:1px 8px;vertical-align:middle}
 .rm{grid-column:1/-1;justify-self:start;min-height:36px;font-size:14px;color:var(--mute)}
 .add{display:grid;grid-template-columns:minmax(0,1fr) 14em auto;gap:10px;padding:12px 20px 16px;border-top:1px solid var(--line)}
 @media(max-width:760px){.add{grid-template-columns:1fr}}
@@ -85,7 +86,7 @@ details.phase>summary::-webkit-details-marker{display:none}
 @media(max-width:760px){.erow.mem{grid-template-columns:1fr 1fr}.erow.mem input[data-mf=name],.erow.mem input[data-mf=next]{grid-column:1/-1}}
 header:has(nav[hidden]){padding-bottom:28px}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.who{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:flex-end}.who b{font-weight:600}
+.who{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:flex-end}.who b{font-weight:700}
 .who button{min-height:34px;font-size:13px;padding:0 10px;border-color:rgba(245,243,239,.4)}
 .authcard{max-width:440px;margin:0 auto;display:grid;gap:12px;padding:24px}.authcard h2{margin:0}.authcard label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .err{color:#b3261e;font-size:14px;min-height:1.2em;margin:0}
@@ -95,17 +96,17 @@ header:has(nav[hidden]){padding-bottom:28px}
 .urow:first-of-type{border-top:0}.urow .un{font-size:14px;color:var(--mute)}
 .ucreate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;width:100%}
 @media(max-width:760px){.urow{grid-template-columns:1fr 1fr}.topr{align-items:flex-start}.who{justify-content:flex-start}}
-.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:4px}.links a{color:var(--ok);font-weight:600}
-select,input,textarea{font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;width:100%}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:4px}.links a{color:var(--ok);font-weight:700}
+select,input,textarea{font:16px "PT Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;width:100%}
 textarea{padding:10px;min-height:160px;resize:vertical;line-height:1.5}
-select.s-done{border-color:var(--ok);color:var(--ok);font-weight:600}select.s-doing{border-color:var(--warn);color:var(--warn);font-weight:600}
-button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+select.s-done{border-color:var(--ok);color:var(--ok);font-weight:700}select.s-doing{border-color:var(--warn);color:var(--warn);font-weight:700}
+button,.btn{font:700 15px "PT Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .solid{background:var(--coral);border-color:var(--coral);color:#1f2933}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .kform{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 .kform label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
-.draft pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font:15px/1.55 "IBM Plex Sans",sans-serif;margin:10px 0}
+.draft pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font:15px/1.55 "PT Sans",sans-serif;margin:10px 0}
 .draft pre[dir=rtl]{text-align:right}
 .draft summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .status{font-size:14px;color:var(--mute)}
@@ -115,7 +116,7 @@ button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 1
 [hidden]{display:none!important}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
 @media(max-width:760px){.task{grid-template-columns:1fr 1fr}.task>div:first-child{grid-column:1/-1}details.phase>summary{grid-template-columns:1fr auto}details.phase>summary .bar{grid-column:1/-1;grid-row:2}.step span{display:none}.step small{display:none}}
-@media(max-width:600px){.list li{grid-template-columns:1fr;gap:2px}.row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 3em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+@media(max-width:600px){.list li{grid-template-columns:1fr;gap:2px}.row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 3em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -123,7 +124,7 @@ button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 1
 <header>
  <div class="wrap">
   <div class="top">
-   <div class="brandrow"><img class="slogo" src="https://www.aan.com/siteassets/home-page/tools-and-resources/medical-students/sign-toolkit/chapter/sign_linkedin-profile-avatar-400x400.jpg" alt="SIGN, Student Interest Group in Neurology" width="72" height="72" referrerpolicy="no-referrer" onerror="this.remove()"><span class="xsep" aria-hidden="true">×</span><span class="mlogo"><img src="/mutah-logo-clear.png" alt="Mutah University" width="211" height="240"></span><div><h1>Mutah University SIGN</h1><p class="sub">Student Interest Group in Neurology, Faculty of Medicine</p></div></div>
+   <div class="brandrow"><img class="slogo" src="https://www.aan.com/siteassets/home-page/tools-and-resources/medical-students/sign-toolkit/chapter/sign_linkedin-profile-avatar-400x400.jpg" alt="SIGN, Student Interest Group in Neurology" width="72" height="72" referrerpolicy="no-referrer" onerror="this.remove()"><span class="xsep" aria-hidden="true">×</span><span class="mlogo"><img src="/mutah-logo-clear.png" alt="Mutah University" width="211" height="240"></span><div><h1>MUTAH UNIVERSITY - SIGN</h1><p class="sub">Student Interest Group in Neurology, Faculty of Medicine</p></div></div>
    <div class="topr"><div class="who" id="who" hidden></div></div>
   </div>
   <ol class="steps" id="axon" aria-label="Year progress by phase" hidden></ol>
