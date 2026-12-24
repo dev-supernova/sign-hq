@@ -191,13 +191,15 @@ module.exports = async (req, res) => {
       case "setTask": {
         if (!okId(b.id)) return res.status(400).json({ error: "id" });
         const prev = d.tasks[b.id] || {};
-        d.tasks[b.id] = Object.assign({}, prev, { status, owner }, by);
+        // Members can change status only; owner changes are admin-only.
+        d.tasks[b.id] = Object.assign({}, prev, { status }, isAdmin ? { owner } : {}, by);
         note = prev.owner && prev.owner !== owner && prev.status === status
           ? `gave "${taskTitle(d, b.id)}" to ${roleName(owner)}`
           : `set "${taskTitle(d, b.id)}" to ${STATUS_NAME[status]}`;
         break;
       }
       case "setTitle": {
+        if (!isAdmin) return deny();
         const title = str(b.title, 200);
         if (!okId(b.id) || !title) return res.status(400).json({ error: "title" });
         d.tasks[b.id] = Object.assign({}, d.tasks[b.id], { title }, by);
@@ -205,6 +207,7 @@ module.exports = async (req, res) => {
         break;
       }
       case "hideTask":
+        if (!isAdmin) return deny();
         if (!okId(b.id)) return res.status(400).json({ error: "id" });
         d.tasks[b.id] = Object.assign({}, d.tasks[b.id], { hidden: b.hidden === true }, by);
         note = `${b.hidden === true ? "removed" : "restored"} "${taskTitle(d, b.id)}"`;
@@ -215,12 +218,19 @@ module.exports = async (req, res) => {
         if (!okId(b.id) || !phase || !title) return res.status(400).json({ error: "task" });
         const existing = d.custom[b.id];
         if (!existing && !isAdmin) return deny();
+        if (!isAdmin) {
+          // Members can change the status of an existing task only.
+          d.custom[b.id] = Object.assign({}, existing, { status, by: by.by, changed: by.at });
+          note = `set "${existing.title}" to ${STATUS_NAME[status]}`;
+          break;
+        }
         if (!existing && Object.keys(d.custom).length >= 300) return res.status(400).json({ error: "too many tasks" });
         d.custom[b.id] = Object.assign({ phase, title, note: "", owner, status, at: existing && existing.at ? existing.at : Date.now() }, { by: by.by, changed: by.at });
         note = existing ? (existing.title !== title ? `renamed a task to "${title}"` : existing.status !== status ? `set "${title}" to ${STATUS_NAME[status]}` : `gave "${title}" to ${roleName(owner)}`) : `added "${title}"`;
         break;
       }
       case "delCustom":
+        if (!isAdmin) return deny();
         if (!okId(b.id)) return res.status(400).json({ error: "id" });
         note = d.custom[b.id] ? `removed "${d.custom[b.id].title}"` : "removed a task";
         delete d.custom[b.id];
