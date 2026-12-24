@@ -28,8 +28,8 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--teal);color:var(--on);border-bottom:3px solid var(--coral);padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
 .brandrow{display:flex;align-items:center;gap:12px}.brandrow>div:last-child{margin-inline-start:6px}.mlogo{width:70px;height:80px;flex:none;display:flex;align-items:center;justify-content:center}.mlogo img{height:100%;width:auto;display:block}.xsep{font-size:26px;line-height:1;opacity:.6;font-weight:300}@media(max-width:600px){.mlogo{width:56px;height:56px}}.slogo{width:112px;height:72px;flex:none;display:block;object-fit:cover;object-position:50% 47%}@media(max-width:600px){.slogo{width:88px;height:56px}}
-.top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:flex-end}
-h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.top{display:flex;flex-wrap:nowrap;gap:10px 24px;justify-content:space-between;align-items:flex-start}.top>.brandrow{flex:1 1 auto;min-width:0}
+h1{font-size:clamp(24px,3.2vw,38px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
 .sub{margin:6px 0 0;opacity:.85}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(234,246,247,.4);border-radius:4px;padding:6px 14px;font-weight:700;white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;background:#5fbf86}
@@ -85,8 +85,8 @@ details.phase>summary::-webkit-details-marker{display:none}
 .erow.mem{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.1fr) auto}
 @media(max-width:760px){.erow.mem{grid-template-columns:1fr 1fr}.erow.mem input[data-mf=name],.erow.mem input[data-mf=next]{grid-column:1/-1}}
 header:has(nav[hidden]){padding-bottom:28px}
-.topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.who{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:flex-end}.who b{font-weight:700}
+.topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;padding-top:4px}
+.who{font-size:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}.who .wbtns{display:flex;gap:8px}.who b{font-weight:700}
 .who button{min-height:34px;font-size:13px;padding:0 10px;border-color:rgba(245,243,239,.4)}
 .authcard{max-width:440px;margin:0 auto;display:grid;gap:12px;padding:24px}.authcard h2{margin:0}.authcard label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .err{color:#b3261e;font-size:14px;min-height:1.2em;margin:0}
@@ -95,7 +95,7 @@ header:has(nav[hidden]){padding-bottom:28px}
 .urow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 8.5em auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .urow:first-of-type{border-top:0}.urow .un{font-size:14px;color:var(--mute)}
 .ucreate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;width:100%}
-@media(max-width:760px){.urow{grid-template-columns:1fr 1fr}.topr{align-items:flex-start}.who{justify-content:flex-start}}
+@media(max-width:900px){.top{flex-wrap:wrap}.topr{align-items:flex-start;padding-top:0}.who{flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left}}@media(max-width:760px){.urow{grid-template-columns:1fr 1fr}}
 .links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:4px}.links a{color:var(--ok);font-weight:700}
 select,input,textarea{font:16px "PT Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;width:100%}
 textarea{padding:10px;min-height:160px;resize:vertical;line-height:1.5}
@@ -314,7 +314,7 @@ async function loadUsers(){if(!isAdmin){USERS=[];$("accounts").innerHTML="";$("a
 
 /* login screens */
 function showApp(on){$("app").hidden=!on;$("nav").hidden=!on;$("axon").hidden=!on;$("authv").hidden=on;$("who").hidden=!on}
-function renderWho(){$("who").innerHTML=`<span>Signed in as <b>${esc(ME.name)}</b> (${esc(ROLE_LABEL[ME.role]||ME.role)})</span><button type="button" data-pw>Change password</button><button type="button" data-logout>Log out</button>`}
+function renderWho(){$("who").innerHTML=`<span>Signed in as <b>${esc(ME.name)}</b> (${esc(ROLE_LABEL[ME.role]||ME.role)})</span><span class="wbtns"><button type="button" data-pw>Change password</button><button type="button" data-logout>Log out</button></span>`}
 function loginScreen(info){showApp(false);planReady=false;
  if(info&&info.needsSetup){
   $("authbox").innerHTML=info.setupEnabled?`<h2>Create the admin account</h2><p class="note">First-time setup. Enter the setup code you saved in Vercel, then choose your own login.</p>
