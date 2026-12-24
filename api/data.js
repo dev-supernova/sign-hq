@@ -77,7 +77,10 @@ async function readLog() {
 }
 async function respond(res, d, a, lite) {
   const out = Object.assign({}, d, { me: pub(a.username, a.user), log: await readLog() });
-  if (!lite) out.plan = PLAN;
+  if (!lite) {
+    const { PRIV, ...shared } = PLAN;
+    out.plan = a.user && a.user.role === "admin" ? Object.assign({}, shared, { priv: PRIV }) : shared;
+  }
   return res.status(200).json(out);
 }
 
