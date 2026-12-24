@@ -107,6 +107,7 @@ button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;bord
 .draft pre[dir=rtl]{text-align:right}
 .draft summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .status{font-size:14px;color:var(--mute)}
+.priv{color:var(--coral)}.priv small{color:var(--mute);margin-inline-start:6px}
 .banner{border-radius:12px;padding:12px 16px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;font-size:15px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}.tbl th{border-top:0}
 [hidden]{display:none!important}
@@ -218,7 +219,7 @@ function applyTeam(t){TEAMD=t&&Array.isArray(t.roles)?t:{roles:[],members:[]};
 const lab=k=>{const n=ROLE_NAME[k]||k;const p=ROLE_PEOPLE[k];return p&&p.length?n+" · "+p.join(" & "):n};
 
 /* tasks */
-function initPlan(plan){L=plan.L||{};P=plan.P||[];OWN=plan.OWN||{};CAL=plan.CAL||[];SEED=plan.SEED||{};
+let PRIV={};function initPlan(plan){PRIV=plan.priv||{};L=plan.L||{};P=plan.P||[];OWN=plan.OWN||{};CAL=plan.CAL||[];SEED=plan.SEED||{};
  BASE=[];P.forEach(p=>p.t.forEach((t,i)=>BASE.push({id:p.id+"-"+i,ph:p.id,i,t})));PIDS=P.map(p=>p.id);planReady=true;
  $("tlinks").innerHTML=["map","sign","kit","stud","awards","am","guide","trans","mail"].filter(x=>L[x]).map(x=>`<a href="${esc(safeLink(L[x][1]))}" target="_blank" rel="noopener">${esc(L[x][0])}</a>`).join("");
  const today=new Date();today.setHours(0,0,0,0);
@@ -248,7 +249,7 @@ function taskRow(x){const v=st(x.id);const t=x.t;
   ?`<div class="edit"><input id="edit-in" maxlength="200" value="${esc(v.title)}" aria-label="Task text"><button type="button" class="solid" data-save="${esc(x.id)}">Save</button><button type="button" data-cancel>Cancel</button></div>`
   :`<div class="t">${esc(v.title)}${x.custom?' <span class="tag">Added</span>':""}</div>`;
  const acts=canWrite&&editing!==x.id?`<div class="tact"><button type="button" data-edit="${esc(x.id)}">Edit</button>${x.custom?`<button type="button" data-del="${esc(x.cid)}">Remove</button>`:`<button type="button" data-hide="${esc(x.id)}">Remove</button>`}</div>`:"";
- return `<div class="task ${v.s}"><div>${head}${t[1]?`<p class="note">${esc(t[1])}</p>`:""}${t[2]&&t[2].length?`<div class="links">${t[2].filter(k=>L[k]).map(k=>`<a href="${esc(safeLink(L[k][1]))}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>`:""}${v.by?`<p class="meta">Last change by ${esc(v.by)}, ${ago(v.at)}</p>`:""}${acts}</div>
+ return `<div class="task ${v.s}"><div>${head}${t[1]?`<p class="note">${esc(t[1])}</p>`:""}${isAdmin&&PRIV[x.id]?`<p class="note priv">🔒 ${esc(PRIV[x.id])} <small>Only you see this</small></p>`:""}${t[2]&&t[2].length?`<div class="links">${t[2].filter(k=>L[k]).map(k=>`<a href="${esc(safeLink(L[k][1]))}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>`:""}${v.by?`<p class="meta">Last change by ${esc(v.by)}, ${ago(v.at)}</p>`:""}${acts}</div>
   <select class="s-${v.s}" data-k="${esc(x.id)}" data-f="status" aria-label="Status"${canWrite?"":" disabled"}>${opt("todo",v.s,"To do")}${opt("doing",v.s,"In progress")}${opt("done",v.s,"Done")}</select>
   <select data-k="${esc(x.id)}" data-f="owner" aria-label="Owner"${canWrite?"":" disabled"}>${PEOPLE.map(p=>opt(p,v.o,lab(p))).join("")}</select></div>`}
 function renderPlan(){
