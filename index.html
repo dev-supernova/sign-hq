@@ -135,7 +135,7 @@ button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;bord
  <div class="banner" id="sync">Loading the shared plan…</div>
 
  <section id="v-overview" data-view>
-  <h2>Overview</h2><p class="lead">Where the chapter stands today. Anyone with this link can view and edit, so please change only your own tasks.</p>
+  <h2>Overview</h2><p class="lead">Where the chapter stands today. Everyone on the team sees the same plan; please update only your own tasks.</p>
   <div class="tiles" id="tiles"></div>
   <details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Update chapter numbers</summary>
    <div class="kform" id="kform" style="margin-top:12px"></div>
@@ -316,7 +316,7 @@ function renderAccounts(){const box=$("accounts");box.hidden=!isAdmin;if(!isAdmi
   <input name="password" type="password" minlength="8" placeholder="Password (8+ characters)" aria-label="Password" autocomplete="new-password" required>
   <select name="role" aria-label="Access">${opt("editor","editor","Editor")}${opt("viewer","","Viewer")}${opt("admin","","Admin")}</select>
   <button type="submit" class="solid">Create account</button></form><p class="err" id="uerr" aria-live="polite"></p>`}
-async function loadUsers(){if(!isAdmin)return;try{USERS=(await api({op:"listUsers"})).users||[];renderAccounts()}catch(e){}}
+async function loadUsers(){if(!isAdmin){USERS=[];$("accounts").innerHTML="";$("accounts").hidden=true;return}try{USERS=(await api({op:"listUsers"})).users||[];renderAccounts()}catch(e){}}
 
 /* login screens */
 function showApp(on){$("app").hidden=!on;$("nav").hidden=!on;$("axon").hidden=!on;$("authv").hidden=on;$("who").hidden=!on}
@@ -332,7 +332,7 @@ function loginScreen(info){showApp(false);planReady=false;
   <form id="loginf" style="display:grid;gap:12px"><label>Username<input name="username" maxlength="30" autocapitalize="none" autocomplete="username" required></label>
   <label>Password<input name="password" type="password" autocomplete="current-password" required></label><button type="submit" class="solid">Log in</button><p class="err" id="aerr" aria-live="polite"></p></form>`;
  const u=document.querySelector('#loginf input[name=username]');if(u)u.focus()}
-function loggedOut(){setToken("");ME=null;DATA=null;loginScreen()}
+function loggedOut(){setToken("");ME=null;DATA=null;USERS=[];$("accounts").innerHTML="";$("accounts").hidden=true;$("teamedit").innerHTML="";try{location.replace(location.pathname)}catch(e){location.reload()}}
 function pwScreen(){$("authbox").innerHTML=`<h2>Change password</h2><form id="pwf" style="display:grid;gap:12px"><label>Current password<input name="old" type="password" required autocomplete="current-password"></label>
  <label>New password (8+ characters)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
  <div class="acts"><button type="submit" class="solid">Save password</button><button type="button" data-pwcancel>Cancel</button></div><p class="err" id="aerr" aria-live="polite"></p></form>`;
@@ -411,7 +411,7 @@ let DATA=null,fails=0;
 function onData(){if(DATA.plan)initPlan(DATA.plan);if(!planReady)return;
  ME=DATA.me||ME;canWrite=ME&&ME.role!=="viewer";isAdmin=ME&&ME.role==="admin";
  applyTeam(DATA.team);S=DATA.tasks||{};CUST=DATA.custom||{};K=DATA.kpi||{};LOGS=DATA.log||[];rebuild();
- renderWho();renderFilters();renderTeam();render();KPI.forEach(([k])=>{const i=$("k-"+k);if(i&&document.activeElement!==i)i.value=K[k]??""})}
+ renderWho();renderFilters();renderTeam();if(!isAdmin){USERS=[];$("accounts").innerHTML="";$("accounts").hidden=true;$("teamedit").innerHTML="";teamEditing=false;DRAFT=null}render();KPI.forEach(([k])=>{const i=$("k-"+k);if(i&&document.activeElement!==i)i.value=K[k]??""})}
 async function pull(full){if(!TOKEN){loginScreen(await fetch("/api/data",{cache:"no-store"}).then(r=>r.json()).catch(()=>({})));return}
  try{const r=await fetch("/api/data?t="+Date.now()+(full||!planReady?"":"&lite=1"),{cache:"no-store",headers:{Authorization:"Bearer "+TOKEN}});
   if(r.status===401){setToken("");loginScreen(await r.json().catch(()=>({})));return}
