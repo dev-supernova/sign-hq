@@ -81,7 +81,7 @@ details.phase>summary::-webkit-details-marker{display:none}
 #teamedit{display:flex;flex-direction:column;align-items:flex-start;gap:10px}#teamedit .status{margin-left:0}
 .ed{display:grid;gap:8px;width:100%}.erow{display:grid;gap:8px;align-items:center}
 .erow.role{grid-template-columns:minmax(0,1fr) auto;max-width:520px}
-.erow.mem{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.1fr) 6.5em minmax(0,1.4fr) auto}
+.erow.mem{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.1fr) auto}
 @media(max-width:760px){.erow.mem{grid-template-columns:1fr 1fr}.erow.mem input[data-mf=name],.erow.mem input[data-mf=next]{grid-column:1/-1}}
 header:has(nav[hidden]){padding-bottom:28px}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -165,7 +165,7 @@ button,.btn{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 1
 
  <section id="v-team" data-view hidden>
   <h2>Team</h2><p class="lead">Roles for 2026/27 and who takes over in July 2027.</p>
-  <div class="card"><table class="tbl stack"><thead><tr><th>Name</th><th>Role</th><th>Graduates</th><th>From July 2027</th></tr></thead><tbody id="teamrows"></tbody></table></div>
+  <div class="card"><table class="tbl stack"><thead><tr><th>Name</th><th>Role</th></tr></thead><tbody id="teamrows"></tbody></table></div>
   <div class="grid" style="margin-top:16px">
    <div class="card"><h3>How we work</h3><ul style="margin:0;padding-inline-start:1.2em">
     <li>Every task has one owner, named by role so the plan carries over to next year's team. Set it in the Annual plan, and change people and roles below with Manage team.</li><li>Update the status of your own tasks. Only the President adds, renames, reassigns or removes tasks, so message him if something needs changing.</li><li>Bassam runs operations in December and January.</li><li>Each 2029 member shadows the area they will inherit. Academic, Treasurer and Secretary have no 2029 member yet, so the first recruitment drive fills those shadows.</li><li>All files live in the chapter's shared Drive, not personal accounts.</li></ul></div>
@@ -276,8 +276,8 @@ function render(){if(!planReady)return;
 
 /* team tab */
 function renderTeam(){
- $("teamrows").innerHTML=TEAMD.members.map(m=>{const cells=[m.name,(m.roles||[]).map(k=>ROLE_NAME[k]||k).join(" & ")||"Member",m.grad||"",m.next||""];
-  return `<tr>${cells.map((x,i)=>`<td data-l="${["Name","Role","Graduates","From July 2027"][i]}">${esc(x)}</td>`).join("")}</tr>`}).join("");
+ $("teamrows").innerHTML=TEAMD.members.map(m=>{const cells=[m.name,(m.roles||[]).map(k=>ROLE_NAME[k]||k).join(" & ")||"Member"];
+  return `<tr>${cells.map((x,i)=>`<td data-l="${["Name","Role"][i]}">${esc(x)}</td>`).join("")}</tr>`}).join("");
  if(teamEditing)return;
  $("teamedit").hidden=!isAdmin;
  if(isAdmin)$("teamedit").innerHTML=`<button type="button" class="solid" data-team-edit>Manage team</button><span class="status">Add or remove people and roles. Changes are live for everyone.</span>`}
@@ -290,8 +290,6 @@ function renderEditor(){const D2=DRAFT;
  <h3 style="margin-top:20px">Members</h3>
  <div class="ed">${D2.members.map((m,i)=>`<div class="erow mem"><input data-mf="name" data-mi="${i}" maxlength="80" value="${esc(m.name)}" placeholder="Full name" aria-label="Name">
   <select data-mf="r0" data-mi="${i}" aria-label="Role">${ro((m.roles||[])[0])}</select><select data-mf="r1" data-mi="${i}" aria-label="Second role">${ro((m.roles||[])[1])}</select>
-  <input data-mf="grad" data-mi="${i}" maxlength="10" value="${esc(m.grad||"")}" placeholder="Graduates" aria-label="Graduation year">
-  <input data-mf="next" data-mi="${i}" maxlength="80" value="${esc(m.next||"")}" placeholder="From July 2027" aria-label="From July 2027">
   <button type="button" data-mr="${i}">Remove</button></div>`).join("")}</div>
  <button type="button" data-ma>Add member</button>
  <div class="acts"><button type="button" class="solid" data-team-save>Save team</button><button type="button" data-team-cancel>Cancel</button><span class="status" id="tstat" aria-live="polite"></span></div>`}
