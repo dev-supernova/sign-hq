@@ -78,8 +78,8 @@ async function readLog() {
 async function respond(res, d, a, lite) {
   const out = Object.assign({}, d, { me: pub(a.username, a.user), log: await readLog() });
   if (!lite) {
-    const { PRIV, ...shared } = PLAN;
-    out.plan = a.user && a.user.role === "admin" ? Object.assign({}, shared, { priv: PRIV }) : shared;
+    const { PRIV, GAMEPLAN, ...shared } = PLAN;
+    out.plan = a.user && a.user.role === "admin" ? Object.assign({}, shared, { priv: PRIV, gameplan: GAMEPLAN }) : shared;
   }
   return res.status(200).json(out);
 }
@@ -214,6 +214,7 @@ module.exports = async (req, res) => {
         const title = str(b.title, 200);
         if (!okId(b.id) || !phase || !title) return res.status(400).json({ error: "task" });
         const existing = d.custom[b.id];
+        if (!existing && !isAdmin) return deny();
         if (!existing && Object.keys(d.custom).length >= 300) return res.status(400).json({ error: "too many tasks" });
         d.custom[b.id] = Object.assign({ phase, title, note: "", owner, status, at: existing && existing.at ? existing.at : Date.now() }, { by: by.by, changed: by.at });
         note = existing ? (existing.title !== title ? `renamed a task to "${title}"` : existing.status !== status ? `set "${title}" to ${STATUS_NAME[status]}` : `gave "${title}" to ${roleName(owner)}`) : `added "${title}"`;
