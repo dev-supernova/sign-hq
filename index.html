@@ -146,15 +146,7 @@ button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;bord
    <div class="card"><h3>Coming up</h3><ul class="list" id="next"></ul></div>
    <div class="card"><h3>Open tasks by person</h3><div id="load"></div></div>
    <div class="card"><h3>Recent activity</h3><ul class="list act" id="activity"></ul></div>
-   <div class="card wide"><h3>Game plan for 2026/27</h3><ol style="margin:0;padding-inline-start:1.3em">
-    <li><b>Build quietly first.</b> December and January are groundwork; public activity starts in February.</li>
-    <li><b>One flagship research project.</b> A multicentre student survey across Jordanian universities, with ethics approval, an abstract and a manuscript, and every contributor credited.</li>
-    <li><b>Become the regional hub.</b> Help other Jordanian schools start SIGN chapters, then host a hybrid Jordan SIGN Neuroscience Day in April.</li>
-    <li><b>Build a US bridge.</b> A monthly online talk with neurologists and residents in the US.</li>
-    <li><b>Turn every awareness day into data.</b> One real activity per day with a pre/post quiz, so outreach also produces a research output.</li>
-    <li><b>Count everything.</b> Members, events, attendance and outputs, updated monthly.</li>
-    <li><b>Outlive us.</b> Yamen co-leads every flagship so the July 2027 handover is routine.</li>
-   </ol></div>
+   <div class="card wide" id="gpcard" hidden><h3>Game plan for 2026/27 <small class="priv" style="font-weight:400;font-size:13px">🔒 Only you see this</small></h3><ol id="gameplan" style="margin:0;padding-inline-start:1.3em"></ol></div>
   </div>
  </section>
 
@@ -174,7 +166,7 @@ button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;bord
   <div class="card"><table class="tbl stack"><thead><tr><th>Name</th><th>Role</th><th>Graduates</th><th>From July 2027</th></tr></thead><tbody id="teamrows"></tbody></table></div>
   <div class="grid" style="margin-top:16px">
    <div class="card"><h3>How we work</h3><ul style="margin:0;padding-inline-start:1.2em">
-    <li>Every task has one owner, named by role so the plan carries over to next year's team. Set it in the Annual plan, and change people and roles below with Manage team.</li><li>Bassam runs operations in December and January.</li><li>Each 2029 member shadows the area they will inherit. Academic, Treasurer and Secretary have no 2029 member yet, so the first recruitment drive fills those shadows.</li><li>All files live in the chapter's shared Drive, not personal accounts.</li></ul></div>
+    <li>Every task has one owner, named by role so the plan carries over to next year's team. Set it in the Annual plan, and change people and roles below with Manage team.</li><li>Only the President adds new tasks. If something is missing, message him.</li><li>Bassam runs operations in December and January.</li><li>Each 2029 member shadows the area they will inherit. Academic, Treasurer and Secretary have no 2029 member yet, so the first recruitment drive fills those shadows.</li><li>All files live in the chapter's shared Drive, not personal accounts.</li></ul></div>
    <div class="card"><h3>Links</h3><div class="links" id="tlinks" style="flex-direction:column;gap:8px"></div></div>
   </div>
   <div class="card" id="teamedit" style="margin-top:16px"></div>
@@ -219,7 +211,7 @@ function applyTeam(t){TEAMD=t&&Array.isArray(t.roles)?t:{roles:[],members:[]};
 const lab=k=>{const n=ROLE_NAME[k]||k;const p=ROLE_PEOPLE[k];return p&&p.length?n+" · "+p.join(" & "):n};
 
 /* tasks */
-let PRIV={};function initPlan(plan){PRIV=plan.priv||{};L=plan.L||{};P=plan.P||[];OWN=plan.OWN||{};CAL=plan.CAL||[];SEED=plan.SEED||{};
+let PRIV={};function initPlan(plan){PRIV=plan.priv||{};{const g=Array.isArray(plan.gameplan)?plan.gameplan:[];$("gameplan").innerHTML=g.map(r=>`<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join("");$("gpcard").hidden=!g.length}L=plan.L||{};P=plan.P||[];OWN=plan.OWN||{};CAL=plan.CAL||[];SEED=plan.SEED||{};
  BASE=[];P.forEach(p=>p.t.forEach((t,i)=>BASE.push({id:p.id+"-"+i,ph:p.id,i,t})));PIDS=P.map(p=>p.id);planReady=true;
  $("tlinks").innerHTML=["map","sign","kit","stud","awards","am","guide","trans","mail"].filter(x=>L[x]).map(x=>`<a href="${esc(safeLink(L[x][1]))}" target="_blank" rel="noopener">${esc(L[x][0])}</a>`).join("");
  const today=new Date();today.setHours(0,0,0,0);
@@ -262,7 +254,7 @@ function renderPlan(){
   return `<details class="phase" data-p="${esc(p.id)}"${isOpen?" open":""}><summary><span class="ph">${esc(p.name)}<small>${esc(p.sub)}</small></span><span class="bar"><i class="${ts.length&&d===ts.length?"ok":""}" style="width:${d/n*100}%"></i></span><span class="num">${d}/${ts.length}</span></summary>
   ${vis.map(taskRow).join("")}
   ${showRemoved&&gone.length?gone.map(x=>`<div class="task removed"><div><div class="t">${esc(st(x.id).title)}</div><p class="note">Removed</p></div>${canWrite?`<button type="button" data-restore="${esc(x.id)}">Restore</button>`:""}</div>`).join(""):""}
-  ${canWrite?`<form class="add" data-ph="${esc(p.id)}"><input name="t" maxlength="200" placeholder="Add a task to ${esc(p.name)}" aria-label="New task in ${esc(p.name)}" required><select name="o" aria-label="Owner of new task">${PEOPLE.map(q=>opt(q,filter==="Everyone"?fallbackOwner():filter,lab(q))).join("")}</select><button type="submit" class="solid">Add task</button></form>`:""}</details>`}).join("")||`<p class="note">No tasks for ${esc(lab(filter))}.</p>`;
+  ${isAdmin?`<form class="add" data-ph="${esc(p.id)}"><input name="t" maxlength="200" placeholder="Add a task to ${esc(p.name)}" aria-label="New task in ${esc(p.name)}" required><select name="o" aria-label="Owner of new task">${PEOPLE.map(q=>opt(q,filter==="Everyone"?fallbackOwner():filter,lab(q))).join("")}</select><button type="submit" class="solid">Add task</button></form>`:""}</details>`}).join("")||`<p class="note">No tasks for ${esc(lab(filter))}.</p>`;
  if(editing){const i=$("edit-in");if(i){i.focus();i.select()}}}
 function render(){if(!planReady)return;
  const L2=live();
