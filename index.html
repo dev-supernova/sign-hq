@@ -9,27 +9,27 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE (public team version): a calm operations room for a student chapter; clear, exact, no decoration
    IDEA: a clinical pathway; each phase of the year is a milestone the chapter passes
    PICTURE: a milestone stepper in the header, ticked live from the team's shared task status
-   COLOUR and TYPE: charcoal field, white ground, burgundy accent, forest green for done; PT Serif headings, PT Sans body
+   COLOUR and TYPE: charcoal field, white ground, burgundy accent, forest green for done; Barlow Condensed headings, Barlow body
    LAYOUT: teal header with tabs; Overview tiles and phase bars; Plan as grouped task rows; Leader tab for the owner only */
 :root{color-scheme:light;
 --bg:#f3f4f6;--ink:#1f2933;--mute:#5b6470;
 --teal:#253746;--on:#f5f3ef;--line:#e2e5e9;
 --card:#ffffff;--coral:#c98f00;--accent-ink:#8a6100;--ok:#2e7d4f;--warn:#a35a00}
 *{box-sizing:border-box;min-width:0}
-h1,h2,h3{font-family:"PT Serif",Georgia,serif;font-weight:700}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Barlow",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--teal);color:var(--on);border-bottom:3px solid var(--coral);padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
 .brandrow{display:flex;align-items:center;gap:12px}.brandrow>div:last-child{margin-inline-start:6px}.mlogo{width:70px;height:80px;flex:none;display:flex;align-items:center;justify-content:center}.mlogo img{height:100%;width:auto;display:block}.xsep{font-size:26px;line-height:1;opacity:.6;font-weight:300}@media(max-width:600px){.mlogo{width:56px;height:56px}}.slogo{width:112px;height:72px;flex:none;display:block;object-fit:cover;object-position:50% 47%}@media(max-width:600px){.slogo{width:88px;height:56px}}
 .top{display:flex;flex-wrap:nowrap;gap:10px 24px;justify-content:space-between;align-items:flex-start}.top>.brandrow{flex:1 1 auto;min-width:0}
-h1{font-size:clamp(24px,3.2vw,38px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(28px,3.8vw,44px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
 .sub{margin:6px 0 0;opacity:.85}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(234,246,247,.4);border-radius:4px;padding:6px 14px;font-weight:700;white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;background:#5fbf86}
@@ -63,7 +63,7 @@ h3{font-size:17px;margin:0 0 8px}
 .when{font-weight:700;white-space:nowrap}
 .note{color:var(--mute);font-size:15px;margin:2px 0 0}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{font:700 15px "PT Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip{font:700 15px "Barlow",sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
 details.phase{border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:14px}
 details.phase>summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,180px) auto;gap:14px;align-items:center}
@@ -97,16 +97,16 @@ header:has(nav[hidden]){padding-bottom:28px}
 .ucreate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;width:100%}
 @media(max-width:900px){.top{flex-wrap:wrap}.topr{align-items:flex-start;padding-top:0}.who{flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left}}@media(max-width:760px){.urow{grid-template-columns:1fr 1fr}}
 .links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:4px}.links a{color:var(--ok);font-weight:700}
-select,input,textarea{font:16px "PT Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;width:100%}
+select,input,textarea{font:16px "Barlow",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;width:100%}
 textarea{padding:10px;min-height:160px;resize:vertical;line-height:1.5}
 select.s-done{border-color:var(--ok);color:var(--ok);font-weight:700}select.s-doing{border-color:var(--warn);color:var(--warn);font-weight:700}
-button,.btn{font:700 15px "PT Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button,.btn{font:700 15px "Barlow",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .solid{background:var(--coral);border-color:var(--coral);color:#1f2933}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .kform{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 .kform label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
-.draft pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font:15px/1.55 "PT Sans",sans-serif;margin:10px 0}
+.draft pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font:15px/1.55 "Barlow",sans-serif;margin:10px 0}
 .draft pre[dir=rtl]{text-align:right}
 .draft summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .status{font-size:14px;color:var(--mute)}
