@@ -166,7 +166,7 @@ button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;bord
   <div class="card"><table class="tbl stack"><thead><tr><th>Name</th><th>Role</th><th>Graduates</th><th>From July 2027</th></tr></thead><tbody id="teamrows"></tbody></table></div>
   <div class="grid" style="margin-top:16px">
    <div class="card"><h3>How we work</h3><ul style="margin:0;padding-inline-start:1.2em">
-    <li>Every task has one owner, named by role so the plan carries over to next year's team. Set it in the Annual plan, and change people and roles below with Manage team.</li><li>Only the President adds new tasks. If something is missing, message him.</li><li>Bassam runs operations in December and January.</li><li>Each 2029 member shadows the area they will inherit. Academic, Treasurer and Secretary have no 2029 member yet, so the first recruitment drive fills those shadows.</li><li>All files live in the chapter's shared Drive, not personal accounts.</li></ul></div>
+    <li>Every task has one owner, named by role so the plan carries over to next year's team. Set it in the Annual plan, and change people and roles below with Manage team.</li><li>Update the status of your own tasks. Only the President adds, renames, reassigns or removes tasks, so message him if something needs changing.</li><li>Bassam runs operations in December and January.</li><li>Each 2029 member shadows the area they will inherit. Academic, Treasurer and Secretary have no 2029 member yet, so the first recruitment drive fills those shadows.</li><li>All files live in the chapter's shared Drive, not personal accounts.</li></ul></div>
    <div class="card"><h3>Links</h3><div class="links" id="tlinks" style="flex-direction:column;gap:8px"></div></div>
   </div>
   <div class="card" id="teamedit" style="margin-top:16px"></div>
@@ -235,15 +235,15 @@ const opt=(v,cur,l)=>`<option value="${esc(v)}"${v===cur?" selected":""}>${esc(l
 function renderFilters(){if(filter!=="Everyone"&&!PEOPLE.includes(filter))filter="Everyone";
  const nh=TASKS.filter(x=>st(x.id).h).length;
  $("filters").innerHTML=["Everyone",...PEOPLE].map(p=>`<button type="button" class="chip" data-chip="${esc(p)}" aria-pressed="${p===filter}">${p==="Everyone"?"Everyone":esc(lab(p))}</button>`).join("")+
-  (nh?`<button type="button" class="chip ghost" data-showrm aria-pressed="${showRemoved}">${showRemoved?"Hide":"Show"} removed (${nh})</button>`:"")}
+  (nh&&isAdmin?`<button type="button" class="chip ghost" data-showrm aria-pressed="${showRemoved}">${showRemoved?"Hide":"Show"} removed (${nh})</button>`:"")}
 function taskRow(x){const v=st(x.id);const t=x.t;
  const head=editing===x.id
   ?`<div class="edit"><input id="edit-in" maxlength="200" value="${esc(v.title)}" aria-label="Task text"><button type="button" class="solid" data-save="${esc(x.id)}">Save</button><button type="button" data-cancel>Cancel</button></div>`
   :`<div class="t">${esc(v.title)}${x.custom?' <span class="tag">Added</span>':""}</div>`;
- const acts=canWrite&&editing!==x.id?`<div class="tact"><button type="button" data-edit="${esc(x.id)}">Edit</button>${x.custom?`<button type="button" data-del="${esc(x.cid)}">Remove</button>`:`<button type="button" data-hide="${esc(x.id)}">Remove</button>`}</div>`:"";
+ const acts=isAdmin&&editing!==x.id?`<div class="tact"><button type="button" data-edit="${esc(x.id)}">Edit</button>${x.custom?`<button type="button" data-del="${esc(x.cid)}">Remove</button>`:`<button type="button" data-hide="${esc(x.id)}">Remove</button>`}</div>`:"";
  return `<div class="task ${v.s}"><div>${head}${t[1]?`<p class="note">${esc(t[1])}</p>`:""}${isAdmin&&PRIV[x.id]?`<p class="note priv">🔒 ${esc(PRIV[x.id])} <small>Only you see this</small></p>`:""}${t[2]&&t[2].length?`<div class="links">${t[2].filter(k=>L[k]).map(k=>`<a href="${esc(safeLink(L[k][1]))}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>`:""}${v.by?`<p class="meta">Last change by ${esc(v.by)}, ${ago(v.at)}</p>`:""}${acts}</div>
   <select class="s-${v.s}" data-k="${esc(x.id)}" data-f="status" aria-label="Status"${canWrite?"":" disabled"}>${opt("todo",v.s,"To do")}${opt("doing",v.s,"In progress")}${opt("done",v.s,"Done")}</select>
-  <select data-k="${esc(x.id)}" data-f="owner" aria-label="Owner"${canWrite?"":" disabled"}>${PEOPLE.map(p=>opt(p,v.o,lab(p))).join("")}</select></div>`}
+  <select data-k="${esc(x.id)}" data-f="owner" aria-label="Owner"${isAdmin?"":" disabled"}>${PEOPLE.map(p=>opt(p,v.o,lab(p))).join("")}</select></div>`}
 function renderPlan(){
  const open=new Set([...document.querySelectorAll("details.phase[open]")].map(d=>d.dataset.p));
  const first=!document.querySelector("details.phase");
@@ -253,7 +253,7 @@ function renderPlan(){
   const isOpen=first?d<ts.length:open.has(p.id)||filter!=="Everyone";
   return `<details class="phase" data-p="${esc(p.id)}"${isOpen?" open":""}><summary><span class="ph">${esc(p.name)}<small>${esc(p.sub)}</small></span><span class="bar"><i class="${ts.length&&d===ts.length?"ok":""}" style="width:${d/n*100}%"></i></span><span class="num">${d}/${ts.length}</span></summary>
   ${vis.map(taskRow).join("")}
-  ${showRemoved&&gone.length?gone.map(x=>`<div class="task removed"><div><div class="t">${esc(st(x.id).title)}</div><p class="note">Removed</p></div>${canWrite?`<button type="button" data-restore="${esc(x.id)}">Restore</button>`:""}</div>`).join(""):""}
+  ${showRemoved&&gone.length?gone.map(x=>`<div class="task removed"><div><div class="t">${esc(st(x.id).title)}</div><p class="note">Removed</p></div>${isAdmin?`<button type="button" data-restore="${esc(x.id)}">Restore</button>`:""}</div>`).join(""):""}
   ${isAdmin?`<form class="add" data-ph="${esc(p.id)}"><input name="t" maxlength="200" placeholder="Add a task to ${esc(p.name)}" aria-label="New task in ${esc(p.name)}" required><select name="o" aria-label="Owner of new task">${PEOPLE.map(q=>opt(q,filter==="Everyone"?fallbackOwner():filter,lab(q))).join("")}</select><button type="submit" class="solid">Add task</button></form>`:""}</details>`}).join("")||`<p class="note">No tasks for ${esc(lab(filter))}.</p>`;
  if(editing){const i=$("edit-in");if(i){i.focus();i.select()}}}
 function render(){if(!planReady)return;
@@ -344,7 +344,7 @@ document.addEventListener("input",e=>{if(!teamEditing||!DRAFT)return;const t=e.t
  if(t.dataset.mi!==undefined&&t.tagName==="INPUT")DRAFT.members[+t.dataset.mi][t.dataset.mf]=t.value});
 document.addEventListener("change",async e=>{const el=e.target;
  if(teamEditing&&DRAFT&&el.tagName==="SELECT"&&el.dataset.mi!==undefined){const m=DRAFT.members[+el.dataset.mi];const r=[(m.roles||[])[0]||"",(m.roles||[])[1]||""];r[el.dataset.mf==="r0"?0:1]=el.value;m.roles=r.filter((x,i,a)=>x&&a.indexOf(x)===i);return}
- if(!el.dataset||!el.dataset.k||el.dataset.f===undefined||!canWrite)return;
+ if(!el.dataset||!el.dataset.k||el.dataset.f===undefined||!canWrite)return;if(el.dataset.f!=="status"&&!isAdmin)return;
  const id=el.dataset.k;const cur=st(id);const next={status:cur.s,owner:cur.o};next[el.dataset.f]=el.value;
  const t=TASKS.find(x=>x.id===id);el.blur();
  try{if(t&&t.custom){const c=Object.assign({},CUST[t.cid],next);CUST[t.cid]=c;render();await push({op:"setCustom",id:t.cid,phase:c.phase,title:c.title,owner:c.owner,status:c.status})}
