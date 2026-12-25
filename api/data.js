@@ -25,12 +25,12 @@ async function redis(cmds) {
   if (!r.ok) throw new Error("redis " + r.status);
   return r.json();
 }
-const blank = () => ({ v: 0, tasks: {}, custom: {}, kpi: {} });
+const blank = () => ({ v: 0, tasks: {}, custom: {}, kpi: {}, sec: {} });
 async function load() {
   const [g] = await redis([["GET", KEY]]);
   let d = blank();
   if (g && g.result) { try { d = JSON.parse(g.result); } catch { d = blank(); } }
-  for (const k of ["tasks", "custom", "kpi"]) if (!d[k] || typeof d[k] !== "object" || Array.isArray(d[k])) d[k] = {};
+  for (const k of ["tasks", "custom", "kpi", "sec"]) if (!d[k] || typeof d[k] !== "object" || Array.isArray(d[k])) d[k] = {};
   if (!d.team || !Array.isArray(d.team.roles) || !Array.isArray(d.team.members)) d.team = { roles: PLAN.DEF_ROLES, members: PLAN.DEF_MEMBERS };
   return d;
 }
@@ -202,8 +202,10 @@ module.exports = async (req, res) => {
         if (!isAdmin) return deny();
         const title = str(b.title, 200);
         if (!okId(b.id) || !title) return res.status(400).json({ error: "title" });
-        d.tasks[b.id] = Object.assign({}, d.tasks[b.id], { title }, by);
-        note = `renamed a task to "${title}"`;
+        const upd = { title };
+        if (typeof b.note === "string") upd.note = str(b.note, 600);
+        d.tasks[b.id] = Object.assign({}, d.tasks[b.id], upd, by);
+        note = `edited "${title}"`;
         break;
       }
       case "hideTask":
@@ -213,7 +215,7 @@ module.exports = async (req, res) => {
         note = `${b.hidden === true ? "removed" : "restored"} "${taskTitle(d, b.id)}"`;
         break;
       case "setCustom": {
-        const phase = PLAN.P.some(p => p.id === b.phase) ? b.phase : null;
+        const phase = (PLAN.P.some(p => p.id === b.phase) || (d.sec[b.phase] && d.sec[b.phase].custom)) ? b.phase : null;
         const title = str(b.title, 200);
         if (!okId(b.id) || !phase || !title) return res.status(400).json({ error: "task" });
         const existing = d.custom[b.id];
@@ -225,8 +227,9 @@ module.exports = async (req, res) => {
           break;
         }
         if (!existing && Object.keys(d.custom).length >= 300) return res.status(400).json({ error: "too many tasks" });
-        d.custom[b.id] = Object.assign({ phase, title, note: "", owner, status, at: existing && existing.at ? existing.at : Date.now() }, { by: by.by, changed: by.at });
-        note = existing ? (existing.title !== title ? `renamed a task to "${title}"` : existing.status !== status ? `set "${title}" to ${STATUS_NAME[status]}` : `gave "${title}" to ${roleName(owner)}`) : `added "${title}"`;
+        const tnote = typeof b.note === "string" ? str(b.note, 600) : (existing && typeof existing.note === "string" ? existing.note : "");
+        d.custom[b.id] = Object.assign({ phase, title, note: tnote, owner, status, at: existing && existing.at ? existing.at : Date.now() }, { by: by.by, changed: by.at });
+        note = existing ? (existing.title !== title || existing.note !== tnote ? `edited "${title}"` : existing.status !== status ? `set "${title}" to ${STATUS_NAME[status]}` : `gave "${title}" to ${roleName(owner)}`) : `added "${title}"`;
         break;
       }
       case "delCustom":
@@ -235,6 +238,30 @@ module.exports = async (req, res) => {
         note = d.custom[b.id] ? `removed "${d.custom[b.id].title}"` : "removed a task";
         delete d.custom[b.id];
         break;
+      case "setSection": {
+        if (!isAdmin) return deny();
+        const name = str(b.name, 80), sub = str(b.sub, 200);
+        if (!okId(b.id) || !name) return res.status(400).json({ error: "Give the section a name." });
+        const base = PLAN.P.some(p => p.id === b.id);
+        const ex = d.sec[b.id];
+        if (!base && !(ex && ex.custom)) {
+          if (!/^s_[a-z0-9]{4,30}$/i.test(b.id)) return res.status(400).json({ error: "id" });
+          if (Object.values(d.sec).filter(s => s && s.custom).length >= 30) return res.status(400).json({ error: "too many sections" });
+        }
+        const allIds = PLAN.P.map(p => p.id).concat(Object.keys(d.sec).filter(k => d.sec[k] && d.sec[k].custom));
+        const after = typeof b.after === "string" && allIds.includes(b.after) && b.after !== b.id ? b.after : (ex && ex.after) || "";
+        d.sec[b.id] = Object.assign({}, ex, { name, sub }, base ? {} : { custom: true, after, at: ex && ex.at ? ex.at : Date.now() }, by);
+        note = ex || base ? `edited the section "${name}"` : `added the section "${name}"`;
+        break;
+      }
+      case "hideSection": {
+        if (!isAdmin) return deny();
+        if (!okId(b.id) || !(PLAN.P.some(p => p.id === b.id) || (d.sec[b.id] && d.sec[b.id].custom))) return res.status(400).json({ error: "id" });
+        d.sec[b.id] = Object.assign({}, d.sec[b.id], { hidden: b.hidden === true }, by);
+        const nm = d.sec[b.id].name || (PLAN.P.find(p => p.id === b.id) || {}).name || "a section";
+        note = `${b.hidden === true ? "removed" : "restored"} the section "${nm}"`;
+        break;
+      }
       case "setKpi": {
         const k = {}, src = b.kpi && typeof b.kpi === "object" ? b.kpi : {};
         for (const n of KPI) { const v = src[n]; k[n] = (v === null || v === undefined || v === "") ? null : Math.max(0, Math.min(1000000, Math.round(+v) || 0)); }
